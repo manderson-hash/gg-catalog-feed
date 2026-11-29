@@ -1,0 +1,11 @@
+{
+  "us_location_ids": ["gid://shopify/Location/118247391574"],
+  "buffer": 10,
+  "min_rows": 150,
+  "styles": ["a_banner", "b_frame"],
+  "event": "BLACK FRIDAY",
+  "currency": "EUR",
+  "low_stock": 50,
+  "sale_end": null,
+  "template_version": 1
+}

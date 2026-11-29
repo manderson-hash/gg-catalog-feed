@@ -1,0 +1,55 @@
+name: Build GG catalog feed
+
+# Runs when the twice-daily routine pushes data/products.tsv (or code/config changes).
+# No secrets: the data file holds only public product data and a 0/1 US sold-out flag.
+on:
+  push:
+    branches: [main]
+    paths: ["data/**", "feed/**", "feed_config.json", ".github/workflows/feed.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: feed
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - run: pip install pillow==11.0.0
+
+      - name: Restore rendered images
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/img
+            .cache
+          key: feed-${{ github.run_id }}
+          restore-keys: feed-
+
+      - name: Build feed
+        env:
+          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python feed/run.py
+
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+
+      - id: deploy
+        uses: actions/deploy-pages@v4
