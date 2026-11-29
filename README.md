@@ -2,7 +2,7 @@
 
 Supplementary feed for Golden Grip's Meta catalog, refreshed twice a day.
 
-- `custom_label_4 = us_sold_out` when the Fort Worth warehouse has 10 or fewer units. A product set that filters this label out keeps US ads off sold-out products, with no product set edits.
+- `custom_label_4 = us_sold_out` when the US warehouses (Fort Worth DROPPTX01 + Houston NSS USTX) have 10 or fewer units combined. A product set that filters this label out keeps US ads off sold-out products, with no product set edits.
 - Tagged template images (`gg_plain`, `gg_a_banner`, `gg_b_frame`, plus `_4x5`). An ad picks one with `preferred_image_tags`.
 
 How it runs:

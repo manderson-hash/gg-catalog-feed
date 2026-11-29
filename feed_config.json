@@ -1,8 +1,14 @@
 {
-  "us_location_ids": ["gid://shopify/Location/118247391574"],
+  "us_location_ids": [
+    "gid://shopify/Location/118247391574",
+    "gid://shopify/Location/109155713366"
+  ],
   "buffer": 10,
   "min_rows": 150,
-  "styles": ["a_banner", "b_frame"],
+  "styles": [
+    "a_banner",
+    "b_frame"
+  ],
   "event": "BLACK FRIDAY",
   "currency": "EUR",
   "low_stock": 50,

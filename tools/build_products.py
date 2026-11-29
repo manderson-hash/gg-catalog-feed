@@ -3,7 +3,7 @@
 The routine saves each page of its Shopify query, exactly as returned, outside the repo
 (e.g. /tmp/gg/page1.json, page2.json, ...). This script:
   - checks every page parses, the last page says hasNextPage=false, and there are enough rows
-  - works out the US sold-out flag from DROPPTX01 stock (<= buffer), here, in memory
+  - works out the US sold-out flag from Fort Worth + Houston stock combined (<= buffer), here, in memory
   - writes only: variant_id, price, compare_at, image_url, us_sold_out (0/1)
 Quantities never reach the repo, the feed or the logs.
 
@@ -27,22 +27,30 @@ def image_url(v):
     return ((fm.get("preview") or {}).get("image") or {}).get("url") or ""
 
 
+LEVEL_KEYS = ("fw", "hou", "inventoryLevel")  # query aliases: fw = DROPPTX01 Fort Worth, hou = NSS USTX Houston
+
+
 def us_units(inv):
-    """Units at the US warehouse for one inventory item; None = untracked (never flagged)."""
+    """US units for one inventory item: Fort Worth + Houston added up. None = untracked (never flagged).
+    A negative count at one location counts as 0 so it can't cancel stock at the other."""
     inv = inv or {}
     if not inv.get("tracked"):
         return None
-    lvl = inv.get("inventoryLevel")
-    if lvl is None:
-        return 0  # tracked but no Fort Worth record: the US can't ship it
-    q = lvl.get("quantities") or []
-    return q[0]["quantity"] if q else None
+    total = 0
+    for k in LEVEL_KEYS:
+        lvl = inv.get(k)
+        if lvl is None:
+            continue  # no record at this location
+        q = lvl.get("quantities") or []
+        if q and q[0].get("quantity") is not None:
+            total += max(0, int(q[0]["quantity"]))
+    return total  # tracked but no record anywhere in the US = 0, the US can't ship it
 
 
 def sold_out(v):
     """1 = the US can't ship it (at or under the buffer).
     Bundles (requiresComponents) are judged by their parts: how many full bundles
-    the Fort Worth stock of the parts can make. Untracked items (gift cards, ebooks) are never flagged."""
+    the US stock (Fort Worth + Houston) of the parts can make. Untracked items (gift cards, ebooks) are never flagged."""
     comps = ((v.get("productVariantComponents") or {}).get("nodes")) or []
     if v.get("requiresComponents") and comps:
         can_make = None
