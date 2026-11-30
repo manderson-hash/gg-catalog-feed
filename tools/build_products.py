@@ -120,7 +120,7 @@ def main():
     if flagged > 0.9 * len(rows):
         sys.exit(f"{flagged} of {len(rows)} flagged sold out; looks wrong, not writing")
     with open(a.out, "w", newline="") as f:
-        w = csv.writer(f, delimiter="\t")
+        w = csv.writer(f, delimiter="\t", lineterminator="\n")
         w.writerow(["variant_id", "price", "compare_at", "image_url", "us_sold_out"])
         w.writerows(rows)
     print(f"{len(rows)} variants, {flagged} flagged us_sold_out -> {a.out}")
