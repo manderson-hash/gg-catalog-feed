@@ -3,9 +3,10 @@
 data/products.tsv is written twice a day by a Claude routine (see tools/build_products.py).
 It holds variant_id, price, compare_at, image_url and a 0/1 US sold-out flag. No stock counts.
 
-Writes site/supp_feed.csv and site/img/*.jpg, published by GitHub Pages.
+Writes site/us_country_feed.csv (the live feed: id, override=US, availability for every variant),
+plus site/supp_feed.csv and site/img/*.jpg (tagged images, not connected yet), published by GitHub Pages.
 Per row (id = Shopify variant id = Meta retailer_id):
-  custom_label_4 = us_sold_out when the Fort Worth warehouse is at or under the buffer
+  custom_label_4 = us_sold_out when US stock is below 1.5 days of US sales (see tools/build_products.py)
   image[0]       = plain Shopify image, tag gg_plain
   image[1..]     = templated images, tags gg_<style> and gg_<style>_4x5
 A style whose rule isn't met (e.g. no sale price) gets the plain image under its tag,
@@ -57,6 +58,13 @@ def main():
     if any(i["us_sold_out"] not in ("0", "1") or not i["variant_id"].isdigit() for i in items):
         sys.exit("products.tsv has a bad row; not publishing")
 
+    # US country feed: Meta overrides only US availability; every other field and country is untouched.
+    with open(out / "us_country_feed.csv", "w", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["id", "override", "availability"])
+        for it in items:
+            w.writerow([it["variant_id"], "US", "out of stock" if it["us_sold_out"] == "1" else "in stock"])
+
     tags = [(st, sz) for st in CFG["styles"] for sz in SIZES]
     rows, labelled, rendered, failed = [], 0, 0, 0
     for it in items:
@@ -103,7 +111,8 @@ def main():
         w.writeheader(); w.writerows(rows)
     (out / "status.json").write_text(json.dumps({
         "built_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
-        "rows": len(rows), "us_sold_out": labelled, "rendered_this_run": rendered,
+        "rows": len(rows), "us_sold_out": labelled,
+        "us_country_feed_rows": len(items), "us_out_of_stock": sum(i["us_sold_out"] == "1" for i in items), "rendered_this_run": rendered,
         "image_failures": failed, "styles": CFG["styles"]}))
     (out / ".nojekyll").write_text("")
     print(f"{len(rows)} rows, {labelled} labelled {LABEL}, {rendered} rendered, {failed} failed")

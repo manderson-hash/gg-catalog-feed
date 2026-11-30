@@ -3,7 +3,6 @@
     "gid://shopify/Location/118247391574",
     "gid://shopify/Location/109155713366"
   ],
-  "buffer": 10,
   "min_rows": 150,
   "styles": [
     "a_banner",
@@ -13,5 +12,9 @@
   "currency": "EUR",
   "low_stock": 50,
   "sale_end": null,
-  "template_version": 1
+  "template_version": 1,
+  "cover_days": 1.5,
+  "floor": 5,
+  "sales_window_days": 7,
+  "min_sales_rows": 20
 }

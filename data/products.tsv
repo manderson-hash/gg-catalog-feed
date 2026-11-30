@@ -38,7 +38,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 46864762044758	33.97		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/76mmCanva_b1e1fab9-b566-40c5-a984-e49d68293ee7.jpg?v=1741369497	1
 46864762077526	37.97		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/90mmCanva_dce00113-5001-4fb4-9032-6827a565eb01.jpg?v=1741369497	1
 46864762110294	49.97		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/120mmCanva_d284bf26-6f4a-41fe-b67f-324ba9ac0847.jpg?v=1741369497	1
-46909644308822	259.97	329.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/bruceleegripmachinefrontview.jpg?v=1763552037	0
+46909644308822	259.97	329.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/bruceleegripmachinefrontview.jpg?v=1763552037	1
 47161086968150	6.97	9.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlingstrap_1.jpg?v=1698418815	0
 47274549739862	69.97	89.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/loadableblob.jpg?v=1700379327	1
 47310064746838	399.97	499.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestling_table_0ebb6e87-6a98-4e01-a1a5-de43c2b6a830.jpg?v=1779307075	1
@@ -58,15 +58,15 @@ variant_id	price	compare_at	image_url	us_sold_out
 48516859887958	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	0
 48516859920726	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	0
 48516859953494	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	0
-48516859986262	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	1
+48516859986262	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	0
 48516860019030	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	1
 48516860051798	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	1
 48516860084566	27.97	34.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/hoodie.jpg?v=1721820444	1
 48517469471062	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
 48517469503830	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	0
-48517469634902	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
+48517469634902	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	0
 48517469667670	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	0
-48517469700438	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
+48517469700438	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	0
 48517469733206	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
 48517469765974	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
 48517469798742	15.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/tshirt.jpg?v=1721832005	1
@@ -99,7 +99,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 50005406515542	139.97	209.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/farmer_walks.jpg?v=1751405186	1
 50005410971990	51.97	64.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/doublerollingrowhandle.jpg?v=1772792148	0
 50005423980886	48.97	64.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/brickhandles_2.jpg?v=1749733105	1
-50005429649750	7.97	9.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/shakerbottle.jpg?v=1772791050	1
+50005429649750	7.97	9.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/shakerbottle.jpg?v=1772791050	0
 50005435023702	39.97	49.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/angularwristwrench.jpg?v=1749738842	0
 50006526394710	139.97	179.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/powerrollerpull-upbundle.jpg?v=1700038198	0
 50009493373270	55.97	69.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/products/cannonballpull-upbundle.jpg?v=1678374023	1
@@ -130,7 +130,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 50541804323158	99.97	129.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/forearm-finisher.webp?v=1792804213	0
 50640486039894	2.97	4.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/mini_weight_plate_1.25kg.jpg?v=1750257700	0
 50640574906710	2.97	4.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/miniweightplate2.5kg.jpg?v=1750257760	0
-50640579821910	2.97	4.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/miniweightplate5kg.jpg?v=1750257881	1
+50640579821910	2.97	4.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/miniweightplate5kg.jpg?v=1750257881	0
 50640585785686	3.97	5.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/miniweightplate10kg.jpg?v=1750257991	0
 50640597549398	3.97	5.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/miniweightplate15kg.jpg?v=1750258187	0
 50640623960406	3.97	5.95	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/mini_weight_plate_20kg.jpg?v=1750261334	1
@@ -146,7 +146,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 51523480453462	10.97	14.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/0.5kg_weight_plate.jpg?v=1763565657	0
 51523480486230	12.97	16.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/1kg_weight_plate.jpg?v=1763565657	0
 51567767224662	10.97	14.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Banner_85x85_6f82cabb-ba14-4652-9dd6-4d27bab7cecd.jpg?v=1767493770	0
-51567767257430	13.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Banner_150x80_aa83fb0b-2595-4d8f-a18f-b062804f1b2c.jpg?v=1767494867	1
+51567767257430	13.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Banner_150x80_aa83fb0b-2595-4d8f-a18f-b062804f1b2c.jpg?v=1767494867	0
 51792456450390	200.00		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Vouchers_47199fbf-53bc-4eef-a19e-e9f94f51411e.jpg?v=1766430466	0
 51792456483158	500.00		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Vouchers_47199fbf-53bc-4eef-a19e-e9f94f51411e.jpg?v=1766430466	0
 51834114244950	229.97	269.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/forearmgrowthbundle_8ebaccd0-943a-40b4-8a3d-f5913c40beb0.jpg?v=1763031886	0
@@ -163,7 +163,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 52212908425558	33.97	44.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/fractionalweightplates.jpg?v=1763565657	1
 52284097462614	119.97	169.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Ontwerp_zonder_titel_1.jpg?v=1732618332	1
 52284097495382	149.97	199.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Ontwerp_zonder_titel_1.jpg?v=1732618332	0
-52284097528150	164.97	219.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Ontwerp_zonder_titel_1.jpg?v=1732618332	1
+52284097528150	164.97	219.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Ontwerp_zonder_titel_1.jpg?v=1732618332	0
 52301661765974	29.97	39.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/optipuller_4.jpg?v=1772813908	0
 52301688111446	35.97	44.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/opticup_2.jpg?v=1772813276	0
 52301725958486	29.97	39.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/wristmaster_c4325451-9573-4b5f-872a-69f9fe6bdecf.jpg?v=1770219605	0
@@ -180,18 +180,18 @@ variant_id	price	compare_at	image_url	us_sold_out
 52479891013974	63.97	79.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/IMG_6658.jpg?v=1774689844	1
 52479891046742	79.97	99.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/resistance_bands_set.jpg?v=1774689844	1
 52480388137302	229.97	269.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/forearmgrowthbundle_8ebaccd0-943a-40b4-8a3d-f5913c40beb0.jpg?v=1763031886	0
-52716710986070	28.97	38.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/optiwrench_handle_focus.jpg?v=1773601715	1
-52750019395926	39.97	49.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbpump_1.jpg?v=1778761311	0
+52716710986070	28.97	38.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/optiwrench_handle_focus.jpg?v=1773601715	0
+52750019395926	39.97	49.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbpump_1.jpg?v=1778761311	1
 52943201829206	71.97	89.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/multispinner_full_bundle_armwrestling.jpg?v=1774546042	1
 53069507395926	51.97	64.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/28mm_calisthenics_rings_1.jpg?v=1777465021	0
 53069507428694	59.97	74.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/fatgripcalisthenicsrings40mm.jpg?v=1777464976	0
-53069538656598	279.97	349.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/pullupsquatrack.jpg?v=1784564424	1
+53069538656598	239.97	349.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/pullupsquatrack.jpg?v=1784564424	1
 53092452696406	129.97	169.85	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Ontwerpzondertitel_935e031d-5ff4-41e4-9209-92a3ebf52a97.jpg?v=1688737874	1
 53524778385750	56.97	69.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/mega_gripper_level_1.jpg?v=1784906975	1
 53524778418518	58.97	72.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/mega_gripper_level_2.jpg?v=1784906975	1
 53524778451286	62.97	74.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Mega_Gripper_jpg.jpg?v=1787146193	1
 53524778484054	139.97	169.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/megagripperlevels.jpg?v=1784906835	1
-53902522745174	29.97	70.00	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/loadabledummbell50mm.jpg?v=1787744051	1
+53902522745174	29.97	70.00	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/loadabledummbell50mm.jpg?v=1787744051	0
 54023070712150	41.97	59.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/minihandgrippers.jpg?v=1786548154	0
 54445840925014	11.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thick_hands_guide_1.jpg?v=1775109926	0
 54445840957782	11.97	19.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thick_hands_guide_1.jpg?v=1775109926	0
@@ -217,7 +217,7 @@ variant_id	price	compare_at	image_url	us_sold_out
 56457047343446	0.00			1
 56568789074262	629.97	796.97	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlingtablewithcablepulleysystem_f687e91e-ae4a-4fc2-95ec-03aaff984b6b.jpg?v=1794307191	1
 56569113117014	669.97	799.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/sideadjustabletablepulleycombo_1.jpg?v=1794309229	1
-56594435277142	121.14	174.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbkit.jpg?v=1794935025	0
+56594435277142	121.14	174.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbkit.jpg?v=1794935025	1
 56595580420438	93.50	116.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/pinchgripparty.jpg?v=1688676068	1
 56595580453206	92.70	115.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/pinchgripparty.jpg?v=1688676068	1
 56595580485974	95.90	119.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/pinchgripparty.jpg?v=1688676068	1
@@ -242,9 +242,9 @@ variant_id	price	compare_at	image_url	us_sold_out
 56595629408598	305.82		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Intermediate.JPG1.jpg?v=1688739712	1
 56595629441366	304.82		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Intermediate.JPG1.jpg?v=1688739712	1
 56595629474134	309.82		https://cdn.shopify.com/s/files/1/0571/6777/3834/files/Intermediate.JPG1.jpg?v=1688739712	1
-56676646617430	121.14	174.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbkit.jpg?v=1794935025	0
+56676646617430	121.14	174.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/thumbkit.jpg?v=1794935025	1
 56677357191510	89.97	124.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlerstrainingkit_1.jpg?v=1794946118	1
-56677357224278	90.97	125.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlerstrainingkit_1.jpg?v=1794946118	1
+56677357224278	90.97	125.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlerstrainingkit_1.jpg?v=1794946118	0
 56677357257046	91.97	126.88	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/armwrestlerstrainingkit_1.jpg?v=1794946118	0
 56677516837206	100.30	149.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/grippergreatnessbundle.jpg?v=1794936830	0
 56677516869974	100.30	149.94	https://cdn.shopify.com/s/files/1/0571/6777/3834/files/grippergreatnessbundle.jpg?v=1794936830	0

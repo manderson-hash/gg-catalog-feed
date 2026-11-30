@@ -3,15 +3,19 @@
 The routine saves each page of its Shopify query, exactly as returned, outside the repo
 (e.g. /tmp/gg/page1.json, page2.json, ...). This script:
   - checks every page parses, the last page says hasNextPage=false, and there are enough rows
-  - works out the US sold-out flag from Fort Worth + Houston stock combined (<= buffer), here, in memory
+  - works out the US sold-out flag here, in memory: a variant is "US sold out" when its US stock
+    (Fort Worth + Houston combined) is below cover_days of its own US sales, with a floor
+    (feed_config.json: cover_days, floor, sales_window_days). Sales come from /tmp/gg/sales.json,
+    the routine's ShopifyQL result (US units per variant over the last sales_window_days).
   - writes only: variant_id, price, compare_at, image_url, us_sold_out (0/1)
-Quantities never reach the repo, the feed or the logs.
+Quantities and sales never reach the repo, the feed or the logs.
 
-Usage: python tools/build_products.py /tmp/gg/page*.json --out data/products.tsv
+Usage: python tools/build_products.py /tmp/gg/page*.json --sales /tmp/gg/sales.json --out data/products.tsv
 """
 import argparse
 import csv
 import json
+import math
 import re
 import sys
 from pathlib import Path
@@ -47,8 +51,31 @@ def us_units(inv):
     return total  # tracked but no record anywhere in the US = 0, the US can't ship it
 
 
+SALES = {}
+
+
+def load_sales(path):
+    """ShopifyQL result: {"columns":[...], "rows":[[variant_id, units], ...]}. Returns {variant_id: units}."""
+    d = json.loads(Path(path).read_text())
+    cols = [c["name"] for c in d["columns"]]
+    vi, qi = cols.index("product_variant_id"), cols.index("quantity_ordered")
+    out = {}
+    for r in d["rows"]:
+        if str(r[vi]).isdigit():
+            out[str(r[vi])] = max(0, int(r[qi]))
+    if len(out) < CFG["min_sales_rows"]:
+        sys.exit(f"only {len(out)} variants with US sales in {path}; not writing")
+    return out
+
+
+def needed(vid):
+    """US units a variant must have to stay advertised: cover_days of its US sales, at least floor."""
+    daily = SALES.get(vid, 0) / CFG["sales_window_days"]
+    return max(CFG["floor"], math.ceil(CFG["cover_days"] * daily))
+
+
 def sold_out(v):
-    """1 = the US can't ship it (at or under the buffer).
+    """1 = the US can't keep up with it (stock below what it needs, see needed()).
     Bundles (requiresComponents) are judged by their parts: how many full bundles
     the US stock (Fort Worth + Houston) of the parts can make. Untracked items (gift cards, ebooks) are never flagged."""
     comps = ((v.get("productVariantComponents") or {}).get("nodes")) or []
@@ -60,16 +87,18 @@ def sold_out(v):
                 continue
             n = u // max(1, int(c.get("quantity") or 1))
             can_make = n if can_make is None else min(can_make, n)
-        return 0 if can_make is None else int(can_make <= CFG["buffer"])
+        return 0 if can_make is None else int(can_make < needed(str(v["legacyResourceId"])))
     u = us_units(v.get("inventoryItem"))
-    return 0 if u is None else int(u <= CFG["buffer"])
+    return 0 if u is None else int(u < needed(str(v["legacyResourceId"])))
 
 
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("pages", nargs="+")
+    ap.add_argument("--sales", required=True)
     ap.add_argument("--out", required=True)
     a = ap.parse_args()
+    SALES.update(load_sales(a.sales))
     pages = sorted(a.pages, key=lambda p: int(re.findall(r"\d+", Path(p).name)[-1]))
     rows, seen = [], set()
     for i, p in enumerate(pages):
