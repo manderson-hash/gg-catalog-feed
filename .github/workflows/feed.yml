@@ -5,7 +5,7 @@ name: Build GG catalog feed
 on:
   push:
     branches: [main]
-    paths: ["data/**", "feed/**", "feed_config.json", ".github/workflows/feed.yml"]
+    paths: ["data/**", "feed/**", "feed_config.json", "v2/**", ".github/workflows/feed.yml"]
   workflow_dispatch:
 
 permissions:
@@ -43,6 +43,21 @@ jobs:
         env:
           PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
         run: python feed/run.py
+
+      - name: Restore second catalog images
+        uses: actions/cache@v4
+        with:
+          path: |
+            site/v2/img
+            .cache/src_v2
+          key: feed-v2-${{ github.run_id }}
+          restore-keys: feed-v2-
+
+      # Second Meta catalog (v2/README.md). Writes only under site/v2; the files above stay as they are.
+      - name: Build second catalog feed
+        env:
+          PAGES_BASE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+        run: python v2/build.py
 
       - uses: actions/upload-pages-artifact@v3
         with:
