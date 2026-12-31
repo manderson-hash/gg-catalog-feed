@@ -8,6 +8,7 @@ A style whose data is missing gets the clean photo under its tag. custom_label_0
 import csv
 import datetime as dt
 import hashlib
+import html
 import io
 import json
 import os
@@ -106,6 +107,15 @@ def main():
             w.writerows(rows)
         status[market] = {"items": len(rows), "in_stock": sum(r["availability"] == "in stock" for r in rows),
                           "both_styles": sum(r["custom_label_0"] == "both_styles" for r in rows)}
+
+    cells = []  # one row per distinct photo, to look over every square image at once
+    for r in rows:
+        urls = [r[f"image[{i}].url"] for i in range(0, len(S.STYLES) * len(SIZES), len(SIZES))]
+        if urls not in [c[1] for c in cells]:
+            cells.append((r["title"], urls))
+    (out / "preview.html").write_text("<meta name=robots content=noindex><body style='background:#333;margin:8px'>" + "".join(
+        "<div>" + "".join(f"<img src='{html.escape(u)}' alt='{html.escape(t)}' width=240 style='margin:3px'>" for u in us) + "</div>"
+        for t, us in cells))
 
     for f in imgs.iterdir():
         if f.name not in keep:
